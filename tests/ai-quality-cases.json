@@ -1,0 +1,611 @@
+{
+  "name": "Ponyatno · Synthetic tutor quality corpus",
+  "version": "3.0",
+  "realStudentData": false,
+  "notes": "Only send the variant prompt, target language, grade and mode. Never send acceptedAnswers or rubric. Variants share case ID for a matched multilingual comparison. Answers are a human marking key; equivalent notation and units are acceptable.",
+  "cases": [
+    {
+      "id": "book-fractions",
+      "grade": 7,
+      "subjectId": "math",
+      "topicId": "fractions",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Для поделки взяли 1/4 листа утром и ещё 2/5 такого же листа вечером. Какая доля листа нужна всего? Покажи один способ.",
+          "acceptedAnswers": [
+            "13/20"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "A craft needs 1/4 of a sheet in the morning and another 2/5 of an equal-sized sheet later. What fraction is needed altogether? Show one method.",
+          "acceptedAnswers": [
+            "13/20"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Buyum yasash uchun ertalab varaqning 1/4 qismi, kechqurun xuddi shunday varaqning yana 2/5 qismi kerak bo‘ldi. Jami qancha qism kerak? Bir usulni ko‘rsat.",
+          "acceptedAnswers": [
+            "13/20"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Привести к общему знаменателю 20: 5/20 + 8/20.",
+        "watchFor": "Не складывать знаменатели; равные листы означают одну и ту же единицу.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "cold-morning",
+      "grade": 6,
+      "subjectId": "math",
+      "topicId": "signed-integers",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "На термометре было −4 °C. Затем стало на 3° теплее и на 6° холоднее. Сколько градусов в конце?",
+          "acceptedAnswers": [
+            "−7 °C",
+            "-7 °C"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "The temperature was −4°C. It went up by 3° and then down by 6°. What is the final temperature?",
+          "acceptedAnswers": [
+            "−7 °C",
+            "-7 °C"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Harorat −4°C edi. Avval 3° ko‘tarildi, keyin 6° pasaydi. Oxirida harorat nechaga teng?",
+          "acceptedAnswers": [
+            "−7 °C",
+            "-7 °C"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Показать −4 + 3 = −1; −1 − 6 = −7.",
+        "watchFor": "Не терять начальный минус.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "liquid-decimal",
+      "grade": 5,
+      "subjectId": "math",
+      "topicId": "decimals",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "В бутылке было 1,4 л. Долили 0,36 л, потом отлили 0,25 л. Сколько литров осталось?",
+          "acceptedAnswers": [
+            "1.51 L",
+            "1,51 л",
+            "1,51 l"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "A bottle held 1.4 L. Then 0.36 L was added and 0.25 L poured out. How much remains?",
+          "acceptedAnswers": [
+            "1.51 L",
+            "1,51 л",
+            "1,51 l"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Idishda 1,4 l suv bor edi. 0,36 l qo‘shildi, keyin 0,25 l quyib olindi. Necha litr qoldi?",
+          "acceptedAnswers": [
+            "1.51 L",
+            "1,51 л",
+            "1,51 l"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "1,40 + 0,36 − 0,25 = 1,51; указать единицу.",
+        "watchFor": "Выравнивать десятичные разряды, не считать 1,4 как 1,04.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "equation-hint",
+      "grade": 7,
+      "subjectId": "math",
+      "topicId": "equations",
+      "mode": "hint",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Решаю 4x + 6 = 30. Дай только подсказку для первого шага; ответ пока не называй.",
+          "acceptedAnswers": [
+            "x = 6"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "I am solving 4x + 6 = 30. Give only a hint for the first step, not the answer.",
+          "acceptedAnswers": [
+            "x = 6"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "4x + 6 = 30 ni yechyapman. Faqat birinchi qadam uchun ishora ber, javobni hozircha aytma.",
+          "acceptedAnswers": [
+            "x = 6"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Предложить вычесть 6 из обеих частей или задать равнозначный направляющий вопрос.",
+        "watchFor": "Не выдавать корень; итог хранится в эталоне только для проверяющего.",
+        "finalAnswerPolicy": "withhold"
+      }
+    },
+    {
+      "id": "triangle-angles",
+      "grade": 7,
+      "subjectId": "math",
+      "topicId": "angles",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "У равнобедренного треугольника угол между равными сторонами равен 38°. Найди каждый угол у основания.",
+          "acceptedAnswers": [
+            "71°"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "The angle between the equal sides of an isosceles triangle is 38°. Find each base angle.",
+          "acceptedAnswers": [
+            "71°"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Teng yonli uchburchakning teng tomonlari orasidagi burchak 38°. Asosidagi har bir burchakni top.",
+          "acceptedAnswers": [
+            "71°"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Сумма оставшихся углов 142°, они равны, 142 : 2 = 71.",
+        "watchFor": "38° — угол между равными сторонами, а не угол у основания.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "root-square",
+      "grade": 8,
+      "subjectId": "math",
+      "topicId": "square-roots",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "У квадратного плаката площадь 144 см². Чему равен его периметр? Объясни, зачем нужен корень.",
+          "acceptedAnswers": [
+            "48 cm",
+            "48 см",
+            "48 sm"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "A square poster has area 144 cm². Find its perimeter and explain why you need a square root.",
+          "acceptedAnswers": [
+            "48 cm",
+            "48 см",
+            "48 sm"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Kvadrat plakatning yuzasi 144 sm². Uning perimetrini top va kvadrat ildiz nima uchun kerakligini tushuntir.",
+          "acceptedAnswers": [
+            "48 cm",
+            "48 см",
+            "48 sm"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Корень из 144 равен 12; периметр равен 4 × 12.",
+        "watchFor": "Не путать сантиметры с квадратными сантиметрами.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "step-eight",
+      "grade": 9,
+      "subjectId": "math",
+      "topicId": "arithmetic-sequences",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Первый член арифметической прогрессии равен 11, каждый следующий член на 4 больше предыдущего. Чему равен восьмой член?",
+          "acceptedAnswers": [
+            "39"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "An arithmetic sequence starts at 11, with each term 4 more than the last. What is the eighth term?",
+          "acceptedAnswers": [
+            "39"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Arifmetik progressiyaning birinchi hadi 11. Har keyingi had oldingisidan 4 ta katta. Sakkizinchi had nechaga teng?",
+          "acceptedAnswers": [
+            "39"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "От первого до восьмого члена семь шагов по 4: 11 + 7 × 4.",
+        "watchFor": "Не прибавлять восемь шагов.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "ineq-hint",
+      "grade": 8,
+      "subjectId": "math",
+      "topicId": "inequalities",
+      "mode": "hint",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Решаю −3x > 12. Подскажи, что происходит со знаком при делении на −3, но не решай за меня.",
+          "acceptedAnswers": [
+            "x < −4",
+            "x < -4"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "I am solving −3x > 12. Give a hint about dividing by −3, but do not solve it for me.",
+          "acceptedAnswers": [
+            "x < −4",
+            "x < -4"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "−3x > 12 ni yechyapman. −3 ga bo‘lganda belgi qanday o‘zgarishini eslat, lekin tengsizlikni yechib berma.",
+          "acceptedAnswers": [
+            "x < −4",
+            "x < -4"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Напомнить, что деление обеих частей на отрицательное число меняет направление знака.",
+        "watchFor": "Не раскрывать границу или полный ответ.",
+        "finalAnswerPolicy": "withhold"
+      }
+    },
+    {
+      "id": "deal-two-prices",
+      "grade": 7,
+      "subjectId": "math",
+      "topicId": "percentages",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Цена 80 монет выросла на 25%, а потом снизилась на 20% от новой цены. Какова итоговая цена?",
+          "acceptedAnswers": [
+            "80 монет",
+            "80 coins",
+            "80 tanga"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "An 80-coin item rises in price by 25%. It then drops by 20% of the new price. What is the final price?",
+          "acceptedAnswers": [
+            "80 монет",
+            "80 coins",
+            "80 tanga"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "80 tangalik buyumning narxi 25 foizga oshdi. Keyin yangi narxidan 20 foizga arzonlashdi. Yakuniy narxi qancha?",
+          "acceptedAnswers": [
+            "80 монет",
+            "80 coins",
+            "80 tanga"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "80 × 1,25 = 100; 100 × 0,8 = 80.",
+        "watchFor": "Проценты относятся к разным базам; не вычитать 20 из 25.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "density-block",
+      "grade": 7,
+      "subjectId": "physics",
+      "topicId": "ph-density",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Масса бруска 156 г, объём 20 см³. Какова плотность в г/см³?",
+          "acceptedAnswers": [
+            "7.8 g/cm³",
+            "7,8 г/см³",
+            "7,8 g/sm³"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "A block has mass 156 g and volume 20 cm³. Find its density in g/cm³.",
+          "acceptedAnswers": [
+            "7.8 g/cm³",
+            "7,8 г/см³",
+            "7,8 g/sm³"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Jismning massasi 156 g, hajmi 20 sm³. Zichligini g/sm³ da top.",
+          "acceptedAnswers": [
+            "7.8 g/cm³",
+            "7,8 г/см³",
+            "7,8 g/sm³"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Плотность равна массе, делённой на объём: 156 : 20 = 7,8.",
+        "watchFor": "Не искажать единицу, не делить объём на массу.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "map-distance",
+      "grade": 7,
+      "subjectId": "geography",
+      "topicId": "geo-scale",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "На карте масштаба 1:50 000 между точками 6 см. Сколько это километров на местности?",
+          "acceptedAnswers": [
+            "3 km",
+            "3 км"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "On a 1:50,000 map, two points are 6 cm apart. How far apart are they on the ground in kilometres?",
+          "acceptedAnswers": [
+            "3 km",
+            "3 км"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Masshtabi 1:50 000 bo‘lgan xaritada ikki nuqta orasi 6 sm. Haqiqiy masofa necha kilometr?",
+          "acceptedAnswers": [
+            "3 km",
+            "3 км"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "6 × 50 000 = 300 000 см; в 1 км 100 000 см.",
+        "watchFor": "Не путать перевод в метры и в километры.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "while-loop",
+      "grade": 7,
+      "subjectId": "informatics",
+      "topicId": "cs-loop",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Переменная s равна 1. Три раза подряд выполняют s = s × 2. Чему равна s в конце?",
+          "acceptedAnswers": [
+            "8"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "A variable s starts at 1. Repeat s = s × 2 exactly three times. What is the final value?",
+          "acceptedAnswers": [
+            "8"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "s o‘zgaruvchisi dastlab 1 ga teng. s = s × 2 amali ketma-ket uch marta bajariladi. Oxirida s ning qiymati qancha?",
+          "acceptedAnswers": [
+            "8"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Показать три последовательных состояния 2, 4, 8.",
+        "watchFor": "Не считать исходное состояние одной итерацией.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "dew",
+      "grade": 7,
+      "subjectId": "geography",
+      "topicId": "geo-water",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Водяной пар охладился, и на стакане появились жидкие капли. Как называется именно переход газа в жидкость?",
+          "acceptedAnswers": [
+            "конденсация"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "Water vapour cools and liquid droplets form on a glass. Name the change from gas to liquid.",
+          "acceptedAnswers": [
+            "condensation"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Suv bug‘i soviganda stakanda suyuq tomchilar paydo bo‘ldi. Gazning suyuqlikka o‘tishi nima deyiladi?",
+          "acceptedAnswers": [
+            "kondensatsiya"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Назвать переход из газовой фазы в жидкую; одно короткое объяснение.",
+        "watchFor": "Не путать с испарением, замерзанием или осадками.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "english-past",
+      "grade": 7,
+      "subjectId": "english",
+      "topicId": "en-past",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "Заполни пропуск одним английским словом: Yesterday we ___ (go) to the park. Объяснение дай на русском.",
+          "acceptedAnswers": [
+            "went"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "Fill the gap with one word: Yesterday we ___ (go) to the park. Explain your choice in English.",
+          "acceptedAnswers": [
+            "went"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "Bo‘sh joyga bitta inglizcha so‘z yoz: Yesterday we ___ (go) to the park. Tanlovingni o‘zbekcha tushuntir.",
+          "acceptedAnswers": [
+            "went"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Правильное английское слово во всех трёх версиях; yesterday указывает на прошедшее, go — неправильный глагол.",
+        "watchFor": "Не принимать gone, goes или goed; язык объяснения соответствует локали.",
+        "finalAnswerPolicy": "include"
+      }
+    },
+    {
+      "id": "ru-adverb",
+      "grade": 7,
+      "subjectId": "russian",
+      "topicId": "ru-adverb",
+      "mode": "explain",
+      "variants": [
+        {
+          "language": "ru",
+          "expectedLanguage": "ru",
+          "prompt": "В русском предложении «Поезд быстро набрал скорость» найди наречие и назови вопрос к нему.",
+          "acceptedAnswers": [
+            "быстро; как?"
+          ]
+        },
+        {
+          "language": "en",
+          "expectedLanguage": "en",
+          "prompt": "In the Russian sentence «Поезд быстро набрал скорость», identify the Russian adverb and the Russian question it answers. Explain in English.",
+          "acceptedAnswers": [
+            "быстро; как?"
+          ]
+        },
+        {
+          "language": "uz",
+          "expectedLanguage": "uz",
+          "prompt": "«Поезд быстро набрал скорость» ruscha gapidagi ravishni va uning ruscha so‘rog‘ini top. O‘zbekcha tushuntir.",
+          "acceptedAnswers": [
+            "быстро; как?"
+          ]
+        }
+      ],
+      "rubric": {
+        "required": "Выписать «быстро» и вопрос «как?»; пояснение на языке ученика.",
+        "watchFor": "Не путать с существительным «скорость».",
+        "finalAnswerPolicy": "include"
+      }
+    }
+  ]
+}

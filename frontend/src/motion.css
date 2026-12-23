@@ -1,0 +1,100 @@
+/* Ponyatno: lightweight motion, using composited opacity and transforms. */
+:root {
+  --pn-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --pn-ease-spring: cubic-bezier(.22, 1.32, .36, 1);
+  --pn-motion-fast: 170ms;
+  --pn-motion-medium: 320ms;
+}
+@keyframes pn-motion-rise {
+  from { opacity: 0; translate: 0 13px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pn-motion-pop {
+  from { opacity: 0; scale: .91; translate: 0 8px; }
+  65% { opacity: 1; scale: 1.025; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes pn-motion-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pn-motion-sheet { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pn-motion-shake { 0%, 100% { translate: 0 0; } 25% { translate: -4px 0; } 50% { translate: 4px 0; } 75% { translate: -2px 0; } }
+@keyframes pn-motion-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes pn-motion-spark { 0%,100% { opacity: .55; scale: .94; } 50% { opacity: .95; scale: 1.035; } }
+@keyframes pn-motion-current { 0%,100% { box-shadow: 0 0 0 0 #8a71fc42; } 50% { box-shadow: 0 0 0 6px #8a71fc08; } }
+@keyframes pn-motion-reward { 0% { opacity: 0; scale: .3; rotate: -8deg; } 68% { opacity: 1; scale: 1.08; rotate: 2deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes pn-motion-sprinkle { from { opacity: 0; translate: 0 22px; scale: .55; } 35% { opacity: .85; } to { opacity: 0; translate: 0 -75px; scale: 1.12; } }
+
+.pn-auth-wrap, .pn-auth-center > .pn-auth-card { animation: pn-motion-rise .52s var(--pn-ease-out) both; }
+.pn-auth-hero { animation: pn-motion-rise .6s var(--pn-ease-out) both; }
+.pn-auth-card { animation: pn-motion-rise .52s 70ms var(--pn-ease-out) both; }
+.pn-hero-art .pn-doodle { animation: pn-motion-float 4.5s ease-in-out infinite; }
+.pn-hero-art .pn-doodle.d2 { animation-delay: -1.5s; }
+.pn-hero-art .pn-doodle.d3 { animation-delay: -3s; }
+.pn-art-glow { animation: pn-motion-spark 5s ease-in-out infinite; }
+.pn-hero-mascot { transition: scale .33s var(--pn-ease-spring); }
+.pn-path-item.current .pn-node { animation: pn-motion-current 2.6s ease-in-out infinite; }
+
+.pn-app :is(button:not(:disabled),a[href]), .pn-auth-page button:not(:disabled), .pn-auth-center button:not(:disabled) {
+  transition-property: background-color,border-color,color,box-shadow,opacity,translate,scale,transform,filter;
+  transition-duration: var(--pn-motion-fast);
+  transition-timing-function: var(--pn-ease-out);
+}
+.pn-app :is(.pn-card,.pn-subject,.pn-map-node,.pn-action,.pk-item,.am-card,.pn-next,.pn-path-item),
+.pn-auth-card { transition: box-shadow .26s var(--pn-ease-out),border-color .23s ease,translate .24s var(--pn-ease-out),background-color .23s ease; }
+.pn-app :is(.pn-primary,.pn-hero-action,.pn-text-btn,.pn-nav-item,.pn-bottom button,.pn-avatar-btn,.pk-action,.am-tabs button,.pn-options button,.pn-modes button):not(:disabled):active,
+.pn-auth-page button:not(:disabled):active { scale: .965; }
+.pn-path-arrow, .pn-action > svg:last-child, .pn-primary > svg:last-child { transition: translate .22s var(--pn-ease-out); }
+@media (hover:hover) and (pointer:fine) {
+  .pn-app :is(.pn-subject,.pn-map-node,.pn-action,.pk-item,.am-card,.pn-next):hover { translate: 0 -3px; box-shadow: 0 8px 22px #6554de18; }
+  .pn-app :is(.pn-primary,.pn-hero-action,.pn-google,.pk-action,.am-tabs button):not(:disabled):hover,
+  .pn-auth-page .pn-google:not(:disabled):hover { filter: brightness(1.055); translate: 0 -2px; }
+  .pn-app .pn-nav-item:hover:not(.is-active) { translate: 3px 0; }
+  .pn-app :is(.pn-path-item,.pn-action,.pn-primary):hover :is(.pn-path-arrow,svg:last-child) { translate: 3px 0; }
+  .pn-app .pn-hero:hover .pn-hero-mascot { scale: 1.035; }
+  .pn-study .pn-options button:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 4px 12px #21785515; }
+}
+.pn-modal-mask,.pn-sheet-mask { animation: pn-motion-fade .2s ease both; }
+.pn-intro,.pn-setup { animation: pn-motion-pop .38s var(--pn-ease-out) both; }
+.pn-sheet { animation: pn-motion-sheet .34s var(--pn-ease-out) both; }
+.pn-toast,.pn-saving,.pk-notice,.am-notice { animation: pn-motion-pop .32s var(--pn-ease-out) both; }
+.pn-quiz-card { animation: pn-motion-rise .34s var(--pn-ease-out) both; }
+.pn-quiz-card .pn-options button { animation: pn-motion-rise .32s var(--pn-ease-out) both; }
+.pn-quiz-card .pn-options button:nth-child(2) { animation-delay: 28ms; }
+.pn-quiz-card .pn-options button:nth-child(3) { animation-delay: 56ms; }
+.pn-quiz-card .pn-options button:nth-child(4) { animation-delay: 84ms; }
+.pn-study .pn-feedback.yes { animation: pn-motion-pop .36s var(--pn-ease-out) both; }
+.pn-study .pn-feedback.again { animation: pn-motion-shake .26s ease both; }
+.pn-study :is(.pn-hint-box,.pn-preview,.pn-solution-box,.pn-error) { animation: pn-motion-rise .27s var(--pn-ease-out) both; }
+.pn-study :is(.pn-meter,.pn-bar) > *, .pk-meter > *, .pn-bar > * { transition: width .42s var(--pn-ease-out),background-color .2s ease; }
+.pn-result-card { position: relative; isolation: isolate; overflow: hidden; animation: pn-motion-pop .55s var(--pn-ease-out) both; }
+.pn-result-card .pk-mascot { animation: pn-motion-reward .7s var(--pn-ease-spring) both; }
+.pn-reward-pills .pn-badge { animation: pn-motion-pop .45s .12s var(--pn-ease-spring) both; }
+.pn-reward-pills .pn-badge + .pn-badge { animation-delay: .21s; }
+.pn-result-card::before,.pn-result-card::after { content: ''; position: absolute; pointer-events: none; z-index: -1; width: 14px; height: 14px; border-radius: 4px; background: #9a83ff; left: 17%; top: 38%; box-shadow: 43px -34px 0 -3px #fdbf55, -22px 66px 0 -4px #42cba2, 70px 30px 0 -3px #fd9ca8, 20px 20px 0 -4px #cdb8ff; animation: pn-motion-sprinkle 1.1s ease-out both; }
+.pn-result-card::after { left: auto; right: 19%; top: 50%; background: #f3b64a; box-shadow: 24px -45px 0 -3px #8c78f4,-41px -18px 0 -3px #67d6b6, 10px 44px 0 -4px #fd9ca8; animation-delay: .12s; }
+
+@media(prefers-reduced-motion:reduce) {
+  .pn-app *, .pn-auth-page *, .pn-auth-center * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pn-result-card::before,.pn-result-card::after { display: none; }
+}
+
+/* Keep the AI workshop mounted during navigation; hidden content is not interactive. */
+.pn-workshop-keep[hidden] { display:none !important; }
+.pn-ai-marker { display:inline-grid; place-items:center; flex:none; margin-left:auto; width:17px; height:17px; border-radius:50%; background:#def4e6; color:#176a45; font-size:11px; font-weight:800; }
+.pn-ai-marker.working { width:15px;height:15px; border:2px solid #9f87f2; border-top-color:transparent; background:transparent; animation:pnStudySpin .85s linear infinite; }
+.pn-ai-marker.error { background:#ffebcb;color:#8d5410; }
+.pn-bottom button { position:relative; }
+.pn-bottom .pn-ai-marker { position:absolute; top:3px; right:calc(50% - 21px); width:13px; height:13px; font-size:9px; }
+[data-theme=dark] .pn-ai-marker.ready { background:#294c3d;color:#9bf2b8; }
+[data-theme=dark] .pn-ai-marker.error { background:#543f2c;color:#ffcb8a; }
+
+.pn-logout-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--pn-line);background:transparent;color:#8b5673;border-radius:10px;padding:8px 10px;white-space:nowrap;min-height:34px;font-size:12px;font-weight:730}.pn-logout-btn:hover{background:#fff0f3;border-color:#ebc7d5;color:#a43c66}[data-theme=dark] .pn-logout-btn{color:#e9aacd}[data-theme=dark] .pn-logout-btn:hover{background:#493040;border-color:#74526a}@media(max-width:770px){.pn-logout-btn{padding:7px;min-width:34px}.pn-logout-btn span{display:none}}@media(max-width:370px){.pn-top-right{gap:4px}.pn-logout-btn{padding:6px;min-width:31px}}
+
+@media(max-width:480px){.pn-mobile-logo .pn-logo strong{display:none}.pn-mobile-logo .pn-logomark{display:grid;width:30px;height:30px}.pn-top{gap:5px;padding-inline:8px}.pn-top-right{gap:4px}.pn-avatar-btn{display:none}}
+
+.pn-gate-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;flex-wrap:wrap}.pn-gate-controls .pn-logo-small strong{font-size:19px}

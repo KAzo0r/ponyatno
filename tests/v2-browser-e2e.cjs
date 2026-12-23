@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const {randomUUID}=require('node:crypto');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(process.env.TEMP,'Printburo-Browser-QA','node_modules','playwright-core'));
+const {PrismaClient}=require('../backend/node_modules/@prisma/client');
+const db=new PrismaClient(),email='qa-ui-'+randomUUID().slice(0,10)+'@ponyatno.test',password='QA!'+randomUUID(),base='http://127.0.0.1:4321',dir=path.join(__dirname,'../logs');
+(async()=>{let browser;try{
+browser=await chromium.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});
+const c=await browser.newContext({viewport:{width:1366,height:900},locale:'ru-RU'});const p=await c.newPage();p.setDefaultTimeout(15000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.goto(base);await p.locator('.pn-auth-card').waitFor();await p.screenshot({path:path.join(dir,'v2-real-login.png')});
+await p.locator('.pn-auth-toggle button').click();await p.locator('input[name=name]').fill('QA V2');await p.locator('input[name=email]').fill(email);await p.locator('input[name=password]').fill(password);
+const rPromise=p.waitForResponse(r=>r.url().includes('/api/auth/register')&&r.request().method()==='POST');
+await p.locator('.pn-auth-card button.pn-primary').click();const r=await rPromise;assert.ok(r.ok());await p.locator('.pn-hero').waitFor();
+if(await p.locator('.pn-setup').isVisible()){await p.locator('.pn-setup select').nth(0).selectOption('7');await p.locator('.pn-setup select').nth(1).selectOption('tests');await p.locator('.pn-setup button.pn-primary').click();await p.locator('.pn-setup').waitFor({state:'hidden'});}
+console.log('PASS real registration + profile setup');
+await p.evaluate(()=>location.hash='map');await p.locator('.pn-map-node').first().waitFor();await p.locator('.pn-filters select').nth(0).selectOption('all');await p.locator('.pn-filters select').nth(1).selectOption('all');assert.equal(await p.locator('.pn-map-node').count(),40);console.log('PASS knowledge map 40 active topics');
+await p.locator('.pn-pref-tools select').selectOption('en');await p.waitForFunction(()=>document.documentElement.lang==='en');let names=await p.locator('.pn-map-node strong').allTextContents();assert.equal(names.length,40);assert.ok(names.some(x=>/fraction/i.test(x)));
+await p.locator('.pn-pref-tools button').click();await p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await p.locator('.pn-pref-tools select').selectOption('uz');await p.waitForFunction(()=>document.documentElement.lang==='uz');await p.screenshot({path:path.join(dir,'v2-real-dark-uz.png')});names=await p.locator('.pn-map-node strong').allTextContents();assert.ok(names.some(x=>/kasr/i.test(x)));console.log('PASS real EN/UZ language and dark theme');
+await p.locator('.pn-pref-tools select').selectOption('ru');await p.waitForFunction(()=>document.documentElement.lang==='ru');await p.evaluate(()=>location.hash='explain');await p.locator('.pn-work-tabs').waitFor();
+await p.locator('.pn-work-tabs button').nth(1).click();
+await p.locator('.pn-modes').first().locator('button').nth(1).click();
+const ocrP=p.waitForResponse(r=>r.url().endsWith('/api/ai/recognize')&&r.request().method()==='POST');await p.locator('.pn-demo').click();const ocr=await(await ocrP).json();assert.match(ocr.text,/3x\s*\+\s*5\s*=\s*20/i);
+await p.locator('#pn-condition').waitFor();await p.locator('#pn-solution').fill('x = 4');const badP=p.waitForResponse(r=>r.url().endsWith('/api/ai/check')&&r.request().method()==='POST');await p.locator('.pn-study button.pn-main').first().click();assert.equal((await(await badP).json()).correct,false);await p.locator('.pn-answer').waitFor();
+await p.locator('#pn-solution').fill('x = 5');const goodP=p.waitForResponse(r=>r.url().endsWith('/api/ai/check')&&r.request().method()==='POST');await p.locator('.pn-study button.pn-main').first().click();assert.equal((await(await goodP).json()).correct,true);await p.locator('.pn-answer').waitFor();await p.screenshot({path:path.join(dir,'v2-real-solution.png'),fullPage:true});console.log('PASS real photo OCR and two actual solution checks');
+await p.evaluate(()=>location.hash='training');await p.locator('.pn-training').waitFor();const choices=p.locator('.pn-training .pn-topic-grid button');assert.equal(await choices.count(),40);assert.equal(await p.locator('.pn-training .pn-topic-grid button[aria-pressed=true]').count(),2);await choices.nth(2).click();await p.locator('.pn-training button.pn-main').click();await p.locator('.pn-quiz-card').waitFor();let mx=Number(await p.locator('.pn-meter').getAttribute('aria-valuemax'));assert.ok(mx>=6&&mx<=10);console.log('PASS mixed control-work training 6-10 questions');
+await p.setViewportSize({width:390,height:844});await p.evaluate(()=>location.hash='home');await p.locator('.pn-hero').waitFor();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await p.screenshot({path:path.join(dir,'v2-real-mobile.png'),fullPage:true});console.log('PASS mobile real-auth dashboard, no overflow');
+assert.deepEqual(errors,[]);console.log('ALL V2 BROWSER E2E PASSED');await c.close();
+}finally{if(browser)await browser.close();const u=await db.account.findUnique({where:{email},select:{id:true}});if(u){await db.learningProfile.deleteMany({where:{id:u.id}});await db.account.deleteMany({where:{id:u.id}})}await db.$disconnect()}})().catch(e=>{console.error(e);process.exitCode=1});

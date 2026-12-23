@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),path=require('node:path'),{randomUUID}=require('node:crypto');
+const {chromium}=require(path.join(process.env.TEMP,'Printburo-Browser-QA','node_modules','playwright-core'));
+const {PrismaClient}=require('../backend/node_modules/@prisma/client');const db=new PrismaClient(),email='qa-background-'+randomUUID().slice(0,12)+'@ponyatno.test',password='QA!'+randomUUID(),base='http://127.0.0.1:4321',dir=path.join(__dirname,'../logs');
+(async()=>{let browser,unblock=()=>{};try{
+browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const c=await browser.newContext({viewport:{width:1366,height:900}}),p=await c.newPage();p.setDefaultTimeout(15000);let calls=0,failed=0,backendStatus=0;const errors=[];
+const gate=new Promise(r=>unblock=r);
+await c.route('**/api/ai/explain',async route=>{calls++;const actual=await route.fetch();backendStatus=actual.status();await gate;await route.fulfill({response:actual})});
+p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',r=>{if(r.url().endsWith('/api/ai/explain'))failed++});
+await p.goto(base);await p.locator('.pn-auth-toggle button').click();await p.locator('input[name=name]').fill('QA background');await p.locator('input[name=email]').fill(email);await p.locator('input[name=password]').fill(password);await p.locator('.pn-auth-card button.pn-primary').click();await p.locator('.pn-hero').waitFor();
+if(await p.locator('.pn-setup').isVisible()){await p.locator('.pn-setup button.pn-primary').click();await p.locator('.pn-setup').waitFor({state:'hidden'})}
+await p.evaluate(()=>location.hash='explain');await p.locator('#pn-condition').fill('3x + 5 = 20');await p.locator('.pn-explain button.pn-main').first().click();
+await p.waitForFunction(()=>!!document.querySelector('.pn-explain .pn-load'));
+await p.evaluate(()=>location.hash='home');await p.locator('.pn-hero').waitFor();await p.locator('.pn-side .pn-ai-marker.working').waitFor();
+assert.equal(await p.locator('.pn-workshop-keep').isHidden(),true);assert.equal(await p.locator('#pn-condition').inputValue(),'3x + 5 = 20');await p.screenshot({path:path.join(dir,'ai-background-working.png')});console.log('PASS in-flight request and topic survive navigating home');
+await p.evaluate(()=>location.hash='explain');await p.locator('#pn-condition').waitFor();assert.equal(await p.locator('#pn-condition').inputValue(),'3x + 5 = 20');assert.equal(await p.locator('.pn-explain .pn-load').isVisible(),true);
+await p.evaluate(()=>location.hash='map');await p.locator('.pn-map-grid').waitFor();assert.equal(calls,1);unblock();
+await p.locator('.pn-side .pn-ai-marker.ready').waitFor({timeout:30000});assert.ok(backendStatus>=200&&backendStatus<300);assert.equal(failed,0);await p.screenshot({path:path.join(dir,'ai-background-ready.png')});console.log('PASS real backend response completes in background without a second request');
+await p.evaluate(()=>location.hash='explain');await p.locator('.pn-answer').waitFor();assert.equal(await p.locator('#pn-condition').inputValue(),'3x + 5 = 20');assert.equal(calls,1);assert.equal(await p.locator('.pn-answer .pn-main').isEnabled(),true);await p.screenshot({path:path.join(dir,'ai-background-answer.png')});console.log('PASS returning restores answer and mini-test');
+await p.setViewportSize({width:390,height:844});await p.evaluate(()=>location.hash='home');await p.locator('.pn-bottom .pn-ai-marker.ready').waitFor();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.deepEqual(errors,[]);console.log('PASS mobile status and zero page errors');console.log('ALL BACKGROUND AI TESTS PASSED');
+}finally{unblock();if(browser)await browser.close();const u=await db.account.findUnique({where:{email},select:{id:true}});if(u){await db.learningProfile.deleteMany({where:{id:u.id}});await db.account.deleteMany({where:{id:u.id,email}})}await db.$disconnect()}})().catch(e=>{console.error(e);process.exitCode=1});

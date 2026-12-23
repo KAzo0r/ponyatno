@@ -1,0 +1,10 @@
+datasource db {
+  provider="postgresql"
+  url=env("DATABASE_URL")
+}
+model LearningProfile {
+  id String @id
+  state Json
+  version Int @default(0)
+  updatedAt DateTime @updatedAt
+}

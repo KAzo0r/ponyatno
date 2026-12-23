@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "frontend/",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    },
+    "api": {
+      "root": "backend/",
+      "framework": "nestjs",
+      "entrypoint": "src/main.ts",
+      "installCommand": "npm ci --include=dev && npm run db:generate",
+      "functions": {
+        "src/main.ts": {
+          "maxDuration": 120,
+          "includeFiles": "node_modules/{.prisma/client/libquery_engine-*.so.node,@tesseract.js-data/{eng,rus}/{package.json,4.0.0_best_int/*.traineddata.gz},tesseract.js/src/worker-script/node/**,tesseract.js-core/*.{js,wasm}}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}

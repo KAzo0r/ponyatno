@@ -1,0 +1,84 @@
+generator client { 
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+// Legacy v1 row "demo" remains intact; new rows are keyed by Account.id.
+model LearningProfile {
+  id String @id
+  state Json
+  version Int @default(0)
+  updatedAt DateTime @updatedAt
+}
+model Account {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String?
+  googleSub String? @unique
+  role String @default("user")
+  active Boolean @default(true)
+  mustChangePassword Boolean @default(false)
+  avatar String @default("pix")
+  grade Int @default(7)
+  subjects Json @default("[\"math\"]")
+  goal String @default("")
+  preferences Json @default("{\"theme\":\"light\",\"lang\":\"ru\",\"fontSize\":\"normal\",\"sound\":true}")
+  sessions Session[]
+  reports Report[]
+  friendsSent Friendship[] @relation("sender")
+  friendsReceived Friendship[] @relation("receiver")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Session {
+  tokenHash String @id
+  accountId String
+  account Account @relation(fields:[accountId],references:[id],onDelete:Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([accountId])
+  @@index([expiresAt])
+}
+model LessonContent {
+  id String @id
+  subjectId String
+  data Json
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  @@index([subjectId])
+}
+model Report {
+  id String @id @default(cuid())
+  accountId String
+  account Account @relation(fields:[accountId],references:[id],onDelete:Cascade)
+  lessonId String
+  questionId String
+  message String
+  status String @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,createdAt])
+}
+model Friendship {
+  id String @id @default(cuid())
+  senderId String
+  receiverId String
+  sender Account @relation("sender",fields:[senderId],references:[id],onDelete:Cascade)
+  receiver Account @relation("receiver",fields:[receiverId],references:[id],onDelete:Cascade)
+  status String @default("pending")
+  weekTarget Int @default(20)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([senderId,receiverId])
+  @@index([receiverId,status])
+}
+
+model SubjectContent {
+  id String @id
+  title String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
